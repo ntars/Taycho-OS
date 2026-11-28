@@ -4,7 +4,7 @@
 
 > 以自研的全中文通用编程语言「行简 Serica」从零编写一个操作系统：不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写。目标并非再造一版 Linux，而是构建一个每一层都可被读懂、每个程序的可为范围必须在代码中明确声明的系统。
 
-**仓库描述**：`太初：以自研的全中文通用编程语言「行简 Serica」从零编写一个操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写，目标是构建一个每一层都可被读懂、每个程序的可为范围必须在代码中明确声明的系统 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language — no ported Linux, no borrowed kernel; memory management, capability boundaries, windows and text rendering are all written in-house.`
+**仓库描述**：`太初 Taycho-OS：以自研的全中文通用编程语言「行简 Serica」从零编写操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写。 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language — no ported Linux, no borrowed kernel.`
 
 **话题标签**（20 个，仅英文）： `arm64`、`capability-based`、`capability-security`、`capability-system`、`chinese`、`design`、`from-scratch`、`kernel`、`message-passing`、`microkernel`、`native`、`no-linux`、`no-posix`、`operating-system`、`osdev`、`research`、`serica`、`single-threaded`、`systems-programming`、`window-system`
 
@@ -58,7 +58,7 @@
 
 ## 与行简（Serica）的关系
 
-| 行简提供 | 太初构建 |
+| 行简承诺提供（设计目标） | 太初构建 |
 |---|---|
 | 全角标点即语法、中文标识符 | 系统自身的全部源码 |
 | 能力声明与效果边界 | 从内核到应用的权限模型 |
@@ -66,14 +66,14 @@
 | 单线程语义、界面即数据 | 消息循环与 UI 数据模型 |
 | 自举与可复现构建 | 最终由太初承载自身的开发工具链 |
 
-行简尚未完成；太初依赖其语言与工具链成形，不提前借用未经验证的能力。
+上表「行简承诺提供」一列是行简的既定设计目标，不是当前能力：行简目前只有规格冻结与词法分析，语法分析、类型检查、IR、代码生成与运行时均未实现，尚不能产出任何可执行文件。太初依赖其语言与工具链成形，不提前借用未经验证的能力。
 
 ## 当前状态
 
 | 项 | 状态 |
 |---|---|
 | 本仓库 | 仅本文档；无源码、无版本、无发布 |
-| 行简语言 | pre-alpha；P0b 已通过，P1b 阶段门未通过，P2b–P6b 未开始 |
+| 行简语言 | 规格冻结，实现止于词法；语法分析及之后各阶段均未实现 |
 | 可运行产物 | 无 |
 
 **现在不能运行，也不能用于任何生产用途。** 本 README 是项目章程，不是进度声明。任何「已实现」「已自研」的表述都必须先有对应证据。
@@ -82,7 +82,7 @@
 
 按依赖顺序推进，前一项未过硬门不得开始下一项：
 
-1. **语言成形**：行简 P1b–P5b 通过，自举不动点达成，临时种子删除。
+1. **语言成形**：行简的语法分析、类型检查、IR、代码生成与运行时（M3–M6）逐段落地，自举不动点达成，临时种子删除。
 2. **最小系统核**：在行简中定义启动、内存、能力边界与消息循环。
 3. **原生图形与文本**：自写窗口后端、字形解析与软件光栅化，替换所有系统图形栈过渡实现。
 4. **多端同步**：把同步下沉为系统语义，而非应用层协议。

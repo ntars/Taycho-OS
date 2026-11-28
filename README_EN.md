@@ -4,7 +4,7 @@
 
 > An operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language: no ported Linux, no borrowed kernel — memory management, permission boundaries, windows and text rendering are all written in-house. The goal is not another Linux, but a system in which every layer can be read and understood, and every program's permitted scope must be explicitly declared in code.
 
-**Description**: `太初：以自研的全中文通用编程语言「行简 Serica」从零编写一个操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写，目标是构建一个每一层都可被读懂、每个程序的可为范围必须在代码中明确声明的系统 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language — no ported Linux, no borrowed kernel; memory management, capability boundaries, windows and text rendering are all written in-house.`
+**Description**: `太初 Taycho-OS：以自研的全中文通用编程语言「行简 Serica」从零编写操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写。 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language — no ported Linux, no borrowed kernel.`
 
 **Topics**: `arm64` `capability-based` `capability-security` `capability-system` `chinese` `design` `from-scratch` `kernel` `message-passing` `microkernel` `native` `no-linux` `no-posix` `operating-system` `osdev` `research` `serica` `single-threaded` `systems-programming` `window-system`
 
@@ -58,7 +58,7 @@ In priority order; the order may not be inverted:
 
 ## Relationship with Serica
 
-| Serica provides | Taycho builds |
+| Serica is to provide (design target) | Taycho builds |
 |---|---|
 | Full-width punctuation as syntax, Chinese identifiers | All of the system's own source code |
 | Capability declarations and effect boundaries | The permission model from kernel to application |
@@ -66,14 +66,14 @@ In priority order; the order may not be inverted:
 | Single-threaded semantics, interface as data | The message loop and the UI data model |
 | Bootstrapping and reproducible builds | A toolchain eventually carried by Taycho itself |
 
-Serica is not finished; Taycho depends on its language and toolchain taking shape, and does not borrow unverified capabilities ahead of time.
+The "Serica is to provide" column lists Serica's stated design targets, not its current capability: Serica has a frozen specification and a lexer only, with parsing, type checking, IR, code generation and the runtime all unimplemented, so it cannot yet produce any executable. Taycho depends on its language and toolchain taking shape, and does not borrow unverified capabilities ahead of time.
 
 ## Current status
 
 | Item | Status |
 |---|---|
 | This repository | This document only; no source, no versions, no releases |
-| Serica language | pre-alpha; P0b passed, the P1b stage gate not passed, P2b–P6b not started |
+| Serica language | Specification frozen; implementation stops at the lexer. Parsing and every later stage are unimplemented |
 | Runnable artifact | None |
 
 **It cannot run now, and is not usable for any production purpose.** This README is a project charter, not a progress statement. Any claim of "implemented" or "self-developed" must be preceded by corresponding evidence.
@@ -82,7 +82,7 @@ Serica is not finished; Taycho depends on its language and toolchain taking shap
 
 Advancing in dependency order; the next item may not begin until the previous one clears its hard gate:
 
-1. **Language takes shape**: Serica P1b–P5b pass, the bootstrap fixed point is reached, the temporary seed is deleted.
+1. **Language takes shape**: Serica lands parsing, type checking, IR, code generation and the runtime (M3–M6) stage by stage, the bootstrap fixed point is reached, and the temporary seed is deleted.
 2. **Minimal system core**: define boot, memory, capability boundaries and the message loop in Serica.
 3. **Native graphics and text**: a self-written window backend, glyph parsing and software rasterization, replacing every transitional graphics stack.
 4. **Multi-device sync**: push synchronization down into system semantics rather than an application-layer protocol.
