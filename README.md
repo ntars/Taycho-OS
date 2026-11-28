@@ -1,10 +1,12 @@
+[简体中文](README.md) | [English](README_EN.md)
+
 # 太初（Taycho-OS）
 
-> 以行简（Serica）写出的、从零开始的原生系统。
+> 以自研的全中文通用编程语言「行简 Serica」从零编写一个操作系统：不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写。目标并非再造一版 Linux，而是构建一个每一层都可被读懂、每个程序的可为范围必须在代码中明确声明的系统。
 
-**仓库描述**：`太初：以行简（Serica）从零写出的原生系统，能力式副作用、单线程 UI 与消息传递 | Taycho-OS: a from-scratch native operating system written in Serica with capability-based effects.`
+**仓库描述**：`太初：以自研的全中文通用编程语言「行简 Serica」从零编写一个操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写，目标是构建一个每一层都可被读懂、每个程序的可为范围必须在代码中明确声明的系统 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language — no ported Linux, no borrowed kernel; memory management, capability boundaries, windows and text rendering are all written in-house.`
 
-**话题标签**（20 个，仅英文）：`operating-system`、`systems-programming`、`osdev`、`serica`、`from-scratch`、`native`、`capability-security`、`message-passing`、`single-threaded`、`window-system`、`programming-language`、`chinese`、`arm64`、`macos`、`research`、`experimental`、`design`、`apache-license`、`mit-license`、`placeholder`
+**话题标签**（20 个，仅英文）： `arm64`、`capability-based`、`capability-security`、`capability-system`、`chinese`、`design`、`from-scratch`、`kernel`、`message-passing`、`microkernel`、`native`、`no-linux`、`no-posix`、`operating-system`、`osdev`、`research`、`serica`、`single-threaded`、`systems-programming`、`window-system`
 
 ![Status](https://img.shields.io/badge/status-design%20stage%20%2F%20placeholder-lightgrey?style=flat-square)
 [![License](https://img.shields.io/badge/license-Apache--2.0%20%2F%20MIT-blue?style=flat-square)](./LICENSING.md)
