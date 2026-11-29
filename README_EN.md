@@ -884,7 +884,10 @@ Taycho **does not contain, link against, or derive from** any existing operating
 
 ---
 
-## Related
+## Related Files
 
-- **Serica (行简)**: <https://github.com/ntars/Serica> — Taycho's only implementation language, and its current hard blocker
-- **Profile**: <https://github.com/ntars>
+- Architecture design (kernel layering, module boundaries and boot flow): [`docs/design/ARCHITECTURE.md`](./docs/design/ARCHITECTURE.md)
+- Licence: [`LICENSE`](./LICENSE) · Third-party components: [`THIRD-PARTY.md`](./THIRD-PARTY.md)
+- Third-party components and trademark notice: [`NOTICE`](./NOTICE)
+- Chinese version: [`README.md`](./README.md)
+- **Related projects**: Serica (行简) <https://github.com/ntars/Serica> — Taycho's only implementation language, and its current hard blocker; profile <https://github.com/ntars>

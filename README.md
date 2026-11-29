@@ -884,7 +884,10 @@ Copyright © 2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / MIT.
 
 ---
 
-## 相关
+## 相关文件
 
-- **行简（Serica）**：<https://github.com/ntars/Serica> —— 太初的唯一实现语言，也是当前的硬阻塞
-- **个人主页**：<https://github.com/ntars>
+- 架构设计（内核分层、模块边界与启动流程）：[`docs/design/ARCHITECTURE.md`](./docs/design/ARCHITECTURE.md)
+- 许可：[`LICENSE`](./LICENSE) · 第三方组件：[`THIRD-PARTY.md`](./THIRD-PARTY.md)
+- 第三方组件与商标声明：[`NOTICE`](./NOTICE)
+- English version: [`README_EN.md`](./README_EN.md)
+- **相关项目**：行简（Serica）<https://github.com/ntars/Serica> —— 太初的唯一实现语言，也是当前的硬阻塞；个人主页 <https://github.com/ntars>
