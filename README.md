@@ -68,6 +68,47 @@
 
 上表「行简承诺提供」一列是行简的既定设计目标，不是当前能力：行简目前只有规格冻结与词法分析，语法分析、类型检查、IR、代码生成与运行时均未实现，尚不能产出任何可执行文件。太初依赖其语言与工具链成形，不提前借用未经验证的能力。
 
+## 仓库结构
+
+```
+Taycho-OS/
+├── README.md          # 项目章程（本文档）
+├── README_EN.md       # 英文版本
+├── LICENSING.md       # 许可路由表
+├── LICENSE            # Apache-2.0
+├── LICENSE-MIT        # MIT
+├── NOTICE             # 第三方声明（占位）
+│
+├── src/               # 源码目录（待填充）
+│   ├── language/      # 行简语言：词法、语法、类型、IR、代码生成、运行时
+│   └── kernel/        # 内核：启动、内存、能力、消息、UI
+│
+├── kernel/            # 内核模块（同 src/kernel，供早期引用）
+│   ├── boot/
+│   ├── memory/
+│   ├── capability/
+│   ├── message/
+│   └── ui/
+│
+├── graphics/          # 图形与文本（待填充）
+│   ├── window/
+│   ├── font/
+│   └── raster/
+│
+├── sync/              # 多端同步（待填充）
+│
+├── tools/             # 工具链（待填充）
+│   ├── compiler/
+│   ├── editor/
+│   └── packagemgr/
+│
+├── docs/              # 设计文档
+│   └── design/        # 架构、决策记录
+│
+└── spec/              # 语言规格
+    └── SERICA_LANG_SPEC.md
+```
+
 ## 当前状态
 
 | 项 | 状态 |
