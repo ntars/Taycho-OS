@@ -6,7 +6,7 @@
 
 > **Description**
 >
-> `太初 Taycho-OS：以自研的全中文通用编程语言「行简 Serica」从零编写操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写。 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first general-purpose language — no ported Linux, no borrowed kernel.`
+> `太初 Taycho-OS：以自研的全中文通用编程语言「行简 Serica」从零编写操作系统——不移植 Linux、不套用现成内核，从内存管理、权限边界到窗口与文字显示均自行编写。 | Taycho-OS: an operating system written from scratch in Serica, a self-developed Chinese-first language; no ported Linux.`
 >
 > **Topics** (20, English only)
 >
@@ -435,7 +435,7 @@ What follows lists the **planned** module responsibilities and inter-layer depen
 
 ### 10.1 Layers (planned)
 
-```
+```text
 ┌─────────────────────────────────────┐
 │           Application layer (TBD)    │
 ├─────────────────────────────────────┤
@@ -500,7 +500,7 @@ Taycho exposes no API — it has no implementation, therefore no interface. Nor 
 
 **Measured: 11 files + 18 empty directories.**
 
-```
+```text
 Taycho-OS/
 ├── README.md                        # project charter (this document)
 ├── README_EN.md                     # English version
