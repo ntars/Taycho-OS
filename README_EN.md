@@ -30,7 +30,7 @@
 >
 > Every subdirectory under `kernel/`, `graphics/`, `src/language/`, `sync/` and `tools/` is an **empty directory** (kept in place only by `.DS_Store` files and git's directory tracking). This README is a **project charter**, not a progress statement.
 >
-> **Dependency status**: Taycho depends on the Serica language and toolchain taking shape. Serica is currently at `0.0.1` — **lexer and parser implemented; name resolution, type checking, monomorphisation, lowering and all four emitters unimplemented; it cannot turn any `.serica` source into an executable** (see [Serica](https://github.com/ntars/Serica)). So until Serica can produce native executables, Taycho cannot have its first line of real system code.
+> **Dependency status**: Taycho depends on the Serica language and toolchain taking shape. Serica is now at **M8**: LLVM IR / Rust / C / Go are all connected and can produce executables; `go run ./seed gate` currently has 1 failing item (`TestPython前端四目标一致`, cases 「成绩」 and 「排序」, failing in python3), with the other gates passing (see [Serica](https://github.com/ntars/Serica)). Serica has passed the "cannot produce an executable" threshold; Taycho itself remains a zero-code placeholder.
 
 ---
 
@@ -43,7 +43,7 @@
 | **Subject** | A computing system based on no existing system: execution model, capability boundaries, message mechanism, windows and text |
 | **Medium** | Serica (行简) — a self-developed Chinese-first general-purpose language with capability declarations built into the type system |
 | **Not** | Not a Linux distribution, not a POSIX compatibility layer, not a containerisation or virtualisation solution |
-| **Gate** | Serica must first be able to produce native executables; until then, no line of system code is written |
+| **Gate** | Serica can now produce native executables; Taycho still has no system code and has not entered its implementation phase |
 | **Attitude** | Any claim of "implemented" or "in-house" requires a machine-checkable artifact; without an artifact, write "none" |
 
 **One-line positioning**: based on no existing system — the execution model, capability boundaries, message mechanism, windows and text have all been rewritten in Serica. **Serica is the medium; Taycho is the result.**
@@ -115,7 +115,7 @@ What follows are **planned** features, organised by the layers in `docs/design/A
 | AST visual editor | `tools/editor/` | ⬜ empty directory |
 | Package manager: dependency declaration, version constraints, licence compliance | `tools/packagemgr/` | ⬜ empty directory |
 
-**External dependency**: the Serica language implementation (lexer / parser / type checker / IR / codegen / runtime under `src/language/`). Of these, **the lexer and parser are complete** and the other four layers are not. Taycho cannot borrow unfinished layers.
+**External dependency**: the Serica language implementation. At M8 all four emitter targets are connected and can produce executables; `go run ./seed gate` still has one Python-front consistency failure. Taycho has not yet introduced any Serica source.
 
 ---
 
@@ -181,7 +181,7 @@ The five items below are **design directions**, not implemented capabilities. Ea
 
 **Scenario**: for an OS built from scratch, the intuitive starting point is the boot sector and memory management — that is the path where characters appear on screen quickly.
 
-**Approach**: finish Serica to the point where it produces native executables, then write the first line of kernel code. We are currently in the waiting phase: lexer/parser done, type checking / IR / codegen / emission not done.
+**Approach**: finish Serica to the point where it produces native executables, then write the first line of kernel code. That prerequisite is now met: Serica M8 can compile to four targets. Taycho is still waiting on its own implementation decision.
 
 **Reason**: kernel code must be written in Serica (a hard constraint of the charter). Writing a prototype in C first would have two consequences. First, the prototype becomes the de facto standard and the promised "rewrite in Serica" never happens — the historical failure rate of such rewrites is very high. Second, capability declarations are a language feature; a C prototype has no such abstraction at all, so the rewrite amounts to redesigning. **The cost of prototyping and rewriting exceeds the cost of waiting for the language.**
 
@@ -281,7 +281,7 @@ The five items below are **design directions**, not implemented capabilities. Ea
 
 | Layer | Technology | Status |
 |---|---|---|
-| Implementation language | **Serica (行简)** — self-developed Chinese-first general-purpose language | 🟡 lexer + parser implemented; the rest not |
+| Implementation language | **Serica (行简)** — self-developed Chinese-first general-purpose language | 🟢 M8 four targets compile; `gate` has 1 Python-front consistency failure |
 | Target platform | **arm64** (native, not emulated) | ⬜ specific hardware undecided |
 | Kernel form | capability-based microkernel with a single-threaded message loop | ⬜ design stage |
 | Graphics stack | in-house window backend + glyph parsing + software rasterisation | ⬜ design stage |
@@ -299,9 +299,9 @@ The five items below are **design directions**, not implemented capabilities. Ea
 
 | Project | Relationship | Status |
 |---|---|---|
-| [**Serica (行简)**](https://github.com/ntars/Serica) | Taycho's **only implementation language**; its compiler is a hard prerequisite | `0.0.1`: parses, cannot compile |
+| [**Serica (行简)**](https://github.com/ntars/Serica) | Taycho's **only implementation language**; its compiler is a hard prerequisite | `0.0.1`, M8: four targets compile; `gate` has 1 failure |
 
-**This is Taycho's only hard blocker.** Until Serica's four emitter targets (LLVM IR / Rust / C / Go) are complete, Taycho cannot produce a native executable; before that, any "code" in Taycho can only be a design draft.
+**This is no longer a hard blocker.** Serica M8 has connected LLVM IR / Rust / C / Go. Taycho has no code because its own implementation phase has not started, not because the language cannot compile.
 
 ### 6.4 Explicitly excluded
 
@@ -338,7 +338,7 @@ cat spec/SERICA_LANG_SPEC.md      # status summary of the dependency language
 
 All three conditions must hold:
 
-1. Serica can produce native executables (**not met**)
+1. Serica can produce native executables (**met**: M8 four targets are connected)
 2. The repository contains a first `.serica` source file that compiles (**not met**)
 3. That artifact boots on real hardware or an emulator and outputs a character (**not met**)
 
@@ -369,18 +369,18 @@ Entry points:
 | 3 | §5 Design details and trade-offs | 12 trade-offs, including "why the language first" and "why no POSIX" |
 | 4 | §15 Known issues and limitations | explicitly lists unverified assumptions and structural risks |
 
-### 8.2 Want to contribute code? Wait for Serica
+### 8.2 Want to contribute code? Check the Serica prerequisite first
 
-Taycho's implementation is blocked on Serica. To advance Taycho, the real path is to advance Serica:
+Serica is no longer the blocker: M8 can produce four-target executables. The commands below verify that prerequisite:
 
 ```bash
 git clone https://github.com/ntars/Serica.git
 cd Serica
 go build -o serica ./seed/
-./serica test            # consistency suite: 106 entries, 86 pass / 20 skipped / 1 hung
+go run ./seed gate
 ```
 
-Serica's next stages are name resolution (M2) and type checking (M2), then monomorphisation and lowering to `.sir` (M3), and finally the four emitters (M4/M5). **Taycho's kernel code waits until after M4/M5.**
+Current consistency scope: 199/199 consistency cases (1 skipped, 0 failed), 45/45 standard library, 180/180 four-target, 140/140 built-in names (35 × 4 targets) and 10/10 examples. `gate` currently has one failure (`TestPython前端四目标一致`, cases 「成绩」 and 「排序」, failing in python3). Serica M8 can already produce four-target executables; when Taycho writes its first kernel code is now Taycho's own design decision, not a language-compiler blockage.
 
 ### 8.3 Check whether the repository is still empty
 
@@ -671,9 +671,9 @@ The following assumptions are **not supported by any implementation or formal ve
 
 | Serica version | Taycho state |
 |---|---|
-| `0.0.1` (current: lexer + parser) | can only write design documents |
-| M3 (monomorphisation + lowering to `.sir`) | can write drafts that cannot be compiled |
-| M4/M5 (four emitters) | **can start writing the first line of kernel code** |
+| `0.0.1`, M8 (current: four targets compile) | Language prerequisite met; Taycho has not entered implementation |
+| Historical M3 (monomorphisation + lowering to `.sir`) | Passed; no longer a stage boundary |
+| M8 (four emitters connected) | **Compilation prerequisite met; no Taycho kernel code yet** |
 | self-hosting complete | can start the self-sufficient toolchain |
 
 **Taycho makes no commitment to support multiple Serica versions** — it tracks Serica's latest and keeps no compatibility matrix. Reason: Taycho is Serica's first real user, and its job is to **expose the language's problems**, not to accommodate its older versions.
@@ -691,10 +691,10 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 | # | Issue | Impact | Status |
 |---|---|---|---|
 | 1 | **Zero code** | nothing about the design can be validated | expected at placeholder stage, but must be stated plainly |
-| 2 | **Hard dependency on an immature Serica** | no kernel code can be written before Serica M4/M5 | blocked |
+| 2 | ~~Hard dependency on an immature Serica~~ | Serica M8 can compile; Taycho implementation has not started | language blocker removed |
 | 3 | **`kernel/` and `src/kernel/` overlap** | structural confusion; `src/kernel/` is not even created | merge when implementation starts |
 | 4 | **3 `.DS_Store` files committed, no `.gitignore`** | repository hygiene | to fix |
-| 5 | **`spec/SERICA_LANG_SPEC.md` has drifted from Serica's actual state** | it says "implementation stops at lexing", but Serica's parser layer is implemented (`seed/parse`, 74/74 parser cases) | to sync |
+| 5 | ~~`spec/SERICA_LANG_SPEC.md` drifted from Serica's actual state~~ | Updated to the M8 baseline; the source of truth remains the Serica repository | fixed |
 | 6 | **No version number, no tags** | cannot refer to "which version of Taycho" | expected at placeholder stage |
 
 ### 15.2 Structural risks (design level)
@@ -718,11 +718,11 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 | GPU acceleration | the driver stack is unreadable |
 | Dynamic kernel module loading | conflicts with "all code visible at build time" |
 | Commercial support / SLA | single-developer research project |
-| Timeline commitments | hard-dependent on Serica, whose progress Taycho does not control |
+| Timeline commitments | Taycho implementation slice is not defined; no commitment is given |
 
 ### 15.4 In one sentence
 
-**This is a design manifesto, not a system.** Its entire value is to state clearly what "an operating system where every layer is readable and capability boundaries are written into the type system" means, and to expose — in the process of stating it — where that design will hit walls. **The wall list is §15.2, six items.** Until Serica can produce native executables, that list will only grow, never shrink.
+**This is a design manifesto, not a system.** Its entire value is to state clearly what "an operating system where every layer is readable and capability boundaries are written into the type system" means, and to expose — in the process of stating it — where that design will hit walls. **The wall list is §15.2, six items.** Serica can now produce four-target executables, but no Taycho implementation evidence has shortened that list.
 
 ---
 
@@ -763,8 +763,8 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 
 | # | Stage | Content | Hard gate (condition to enter the next stage) | Status |
 |---|---|---|---|---|
-| **0** | **Wait for Serica** | Serica's parser, type checker, IR, codegen and runtime (M2–M6) land piece by piece | Serica can compile a `.serica` file to a native executable | 🔴 blocked |
-| **1** | **Language matures** | Serica reaches its self-hosting fixed point; the temporary seed is deleted | the compiler can compile itself; the seed directory is gone | ⬜ not started |
+| **0** | **Serica prerequisite** | Serica's four emitters and toolchain take shape | Serica can compile a `.serica` file to a native executable | 🟢 prerequisite met (M8 four targets compile) |
+| **1** | **Language matures** | Serica reaches its self-hosting fixed point; the temporary seed is deleted | the compiler can compile itself; the seed directory is gone | ⬜ not started (outside the Taycho repository) |
 | **2** | **Minimal system core** | define boot, memory, capability boundaries and the message loop in Serica | boots to "output one character on screen", and that output passes a capability check | ⬜ not started |
 | **3** | **Native graphics and text** | in-house window backend, glyph parsing and software rasterisation | can draw the first CJK glyph, replacing all transitional implementations | ⬜ not started |
 | **4** | **Multi-device sync** | sink sync into system semantics rather than an application-level protocol | state changes in two instances converge automatically by the system | ⬜ not started |
@@ -772,7 +772,7 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 
 ### On timelines
 
-**There is no schedule, and none will be given.** Reason: stage 0's progress is entirely determined by Serica, an independent single-developer project. Promising "a first bootable version in 2027" would mean underwriting Serica's progress — which is not mine to commit.
+**There is no schedule, and none will be given.** Reason: stage 0's prerequisite is met, but Taycho has no implementation slice or boot artifact yet. Promising "a first bootable version in 2027" would be a commitment without evidence.
 
 ### What will not be done
 
@@ -803,7 +803,7 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 1. **Read the six structural risks in §15.2 first.** Your idea is probably already listed there as an unverified assumption.
 2. Open an issue stating: which item you are addressing, why it is a problem, and what you think should change.
 3. Design-affecting changes update `docs/design/ARCHITECTURE.md` first, then this README.
-4. **Implementation PRs are not accepted for now** — there is no language and nothing compilable.
+4. **Implementation PRs are not accepted for now** — the language prerequisite is met, but Taycho still has no compilable system code and no agreed first implementation slice.
 
 ### 18.3 Commit message conventions
 
@@ -812,6 +812,8 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 | `docs:` | documentation (the only currently valid type) |
 | `design:` | architecture decision change (reason required) |
 | `fix:` | correcting a factual error (e.g. a status description that does not match measurement) |
+
+**This round**: Serica status updated from "lexer + parser" to M8 four-target compilation; `spec/SERICA_LANG_SPEC.md` synchronised; Taycho remains a zero-code placeholder.
 
 ---
 
@@ -890,4 +892,4 @@ Taycho **does not contain, link against, or derive from** any existing operating
 - Licence layering and per-path routing (kernel / userland / docs): [`LICENSING.md`](./LICENSING.md)
 - Third-party components and trademark notice: [`NOTICE`](./NOTICE)
 - Chinese version: [`README.md`](./README.md)
-- **Related projects**: Serica (行简) <https://github.com/ntars/Serica> — Taycho's only implementation language, and its current hard blocker; profile <https://github.com/ntars>
+- **Related projects**: Serica (行简) <https://github.com/ntars/Serica> — Taycho's only implementation language; M8 has met the compilation prerequisite; profile <https://github.com/ntars>
