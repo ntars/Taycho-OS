@@ -21,7 +21,7 @@
 >
 > | 项 | 实测值 |
 > |---|---|
-> | 仓库内文件总数（除 `.git`） | **11**（其中 8 份 Markdown、3 份 `.DS_Store`、`LICENSE`、`THIRD-PARTY.md`） |
+> | 仓库内文件总数（除 `.git`） | **16**（其中 10 份 Markdown、3 份 `.DS_Store`、`LICENSE`、`THIRD-PARTY.md`、`.gitignore`） |
 > | 源代码文件 | **0** |
 > | 可运行产物 | **0** |
 > | 空目录 | **18** |
@@ -225,11 +225,11 @@
 
 **原因**：太初是行简的**第一个真实用户**，它需要在自己的仓库里能查到「我依赖的语言现在到什么程度」。但**规格的真源在行简仓库**——这里只放摘要，避免两处规格漂移。这与「手册唯一真源」是同一类纪律。
 
-### 5.7 为什么 `NOTICE` 现在写着「未引入第三方依赖」
+### 5.7 为什么 `THIRD-PARTY.md` 现在写着「未引入第三方依赖」
 
-**场景**：合规声明通常在有依赖后才需要。
+**场景**：第三方声明通常在有依赖后才需要。
 
-**处理方式**：`NOTICE` 现在就存在，明确写「当前为占位状态，未引入第三方运行时依赖；后续依赖清单在引入时登记于此」。
+**处理方式**：`THIRD-PARTY.md` 现在就存在，明确写「当前为占位状态，未引入任何第三方依赖；后续依赖清单在引入时登记于此」。
 
 **原因**：写「无依赖」和「还没写」是两件事。现在留下这句，是为了让后续每一次依赖引入都必须改动这个文件——**改动一个文件的成本，比记住一条规则的成本低**。
 
@@ -504,10 +504,8 @@ find . -name "*.serica" -o -name "*.c" -o -name "*.rs" | wc -l        # 期望 0
 Taycho-OS/
 ├── README.md                        # 项目章程（本文档）
 ├── README_EN.md                     # 英文版本
-├── THIRD-PARTY.md                  # 第三方组件与商标声明
-├── LICENSE                          # Apache-2.0
-***REMOVED***
-├── NOTICE                           # 第三方声明（占位）
+├── LICENSE                          # MIT 全文（全仓唯一许可）
+├── THIRD-PARTY.md                   # 第三方声明（占位）
 ├── .DS_Store                        # macOS 元数据（3 份，未 gitignore）
 │
 ├── docs/
@@ -737,7 +735,7 @@ Taycho-OS/
 | `665b382` | docs: 新增仓库结构说明、行简语言规格文档、内核/图形/工具目录 README |
 | `1bc6e0d` | docs: 修正行简状态与阶段门表述 |
 | `5e23bca` | 新增英文 README 与项目介绍 |
-| `6ea1225` | 建立太初系统仓库占位：项目章程、系统边界与 MIT 单一许可 |
+| `6ea1225` | 建立太初系统仓库占位：项目章程、系统边界与开源许可 |
 
 **本轮变更（README 规范化）**
 
@@ -819,22 +817,17 @@ Taycho-OS/
 
 ## 十九、版权与许可
 
-Copyright © 2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / MIT.
+Copyright © 2026 星玖工作室 Ntarstudio. Licensed under the MIT License.
 
-**按目录分层授权**：
-
-| 范围 | 许可 |
-|---|---|
-| 代码（含未来提交的 `src/`、`kernel/`、`graphics/`、`sync/`、`tools/`） | **Apache-2.0** |
-| 文档与设计内容（`README*`、`docs/`、`spec/`、各目录下的 `README.md`） | **MIT** |
-
-全文见 [LICENSE](./LICENSE)；第三方组件见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
+**全仓库单一 MIT，不按目录分层**：未来的内核、用户态、图形、同步与工具代码
+（`src/`、`kernel/`、`graphics/`、`sync/`、`tools/`），以及现有的文档、设计稿与
+规格摘要，统一适用，不存在第二套许可。全文见 [LICENSE](./LICENSE)。
 
 **项目名称、图标与商标不随代码授权。** 「太初」「Taycho-OS」为项目名称。
 
 ---
 
-## 二十、NOTICE 合规声明
+## 二十、第三方组件与商标声明
 
 ### 20.1 第三方组件
 
@@ -845,13 +838,14 @@ Copyright © 2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / MIT.
 | 第三方图形库 | **无** |
 | 预编译二进制 | **无** |
 
-当前为占位仓库，未引入任何第三方依赖。完整声明见 [NOTICE](./NOTICE)。
+当前为占位仓库，未引入任何第三方依赖。完整声明见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
 
 ### 20.2 依赖登记纪律
 
-`NOTICE` 现有文字：
+`THIRD-PARTY.md` 第二节现有文字：
 
-> 当前仓库为占位状态，未引入第三方运行时依赖；后续依赖清单在引入时登记于此。
+> 当前为占位仓库，**未引入任何第三方依赖**：无运行时依赖、无构建工具、无图形库、
+> 无预编译二进制。后续引入任何第三方组件时须在此逐项登记。
 
 **这条不是「暂时不用写」，而是「每次引入都必须改这个文件」。** 引入任何第三方组件时须逐项登记：组件名、版本、许可、用途、是否分发。
 
@@ -878,18 +872,17 @@ Copyright © 2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / MIT.
 
 ### 20.5 再分发要求
 
-1. 保留 `LICENSE`（MIT）与 `THIRD-PARTY.md`
-2. 保留 `THIRD-PARTY.md` 的第三方声明
-3. 若修改文件，在修改处注明（Apache-2.0 §4(b)）
-4. 不得暗示原作者为衍生作品背书
-5. 引入第三方依赖时在 `NOTICE` 中逐项登记
+1. 保留 `LICENSE`（MIT 全文）与 `THIRD-PARTY.md`
+2. 保留源文件中已有的版权与许可声明
+3. 不得暗示原作者为衍生作品背书
+4. 引入第三方依赖时在 `THIRD-PARTY.md` 中逐项登记
 
 ---
 
 ## 相关文件
 
 - 架构设计（内核分层、模块边界与启动流程）：[`docs/design/ARCHITECTURE.md`](./docs/design/ARCHITECTURE.md)
-- 许可：[`LICENSE`](./LICENSE) · 第三方组件：[`THIRD-PARTY.md`](./THIRD-PARTY.md)
-- 第三方组件与商标声明：[`NOTICE`](./NOTICE)
+- 许可全文：[`LICENSE`](./LICENSE)
+- 第三方组件与商标声明：[`THIRD-PARTY.md`](./THIRD-PARTY.md)
 - English version: [`README_EN.md`](./README_EN.md)
 - **相关项目**：行简（Serica）<https://github.com/ntars/Serica> —— 太初的唯一实现语言，M8 已满足编译前置；个人主页 <https://github.com/ntars>

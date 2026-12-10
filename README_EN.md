@@ -21,7 +21,7 @@
 >
 > | Item | Measured |
 > |---|---|
-> | Total files (excluding `.git`) | **11** (8 Markdown, 3 `.DS_Store`, `LICENSE`, `THIRD-PARTY.md`) |
+> | Total files (excluding `.git`) | **16** (10 Markdown, 3 `.DS_Store`, `LICENSE`, `THIRD-PARTY.md`, `.gitignore`) |
 > | Source files | **0** |
 > | Runnable artifacts | **0** |
 > | Empty directories | **18** |
@@ -225,11 +225,11 @@ The five items below are **design directions**, not implemented capabilities. Ea
 
 **Reason**: Taycho is Serica's **first real user**, so it needs to be able to check, inside its own repository, how mature its dependency is. But **the source of truth for the spec is the Serica repository** — only a summary goes here, to prevent drift between two copies. This is the same discipline as "the manual has exactly one source of truth".
 
-### 5.7 Why `NOTICE` already says "no third-party dependencies"
+### 5.7 Why `THIRD-PARTY.md` already says "no third-party dependencies"
 
 **Scenario**: compliance statements are usually needed only once dependencies exist.
 
-**Approach**: `NOTICE` exists now and states explicitly: "placeholder state, no third-party runtime dependency introduced; the dependency list will be recorded here as items are added."
+**Approach**: `THIRD-PARTY.md` exists now and states explicitly: "placeholder state, no third-party dependency introduced; the dependency list will be recorded here as items are added."
 
 **Reason**: "no dependencies" and "not written yet" are different claims. This sentence exists so that every future dependency introduction forces an edit to this file. **The cost of editing one file is lower than the cost of remembering one rule.**
 
@@ -504,10 +504,8 @@ Taycho exposes no API — it has no implementation, therefore no interface. Nor 
 Taycho-OS/
 ├── README.md                        # project charter (this document)
 ├── README_EN.md                     # English version
-├── THIRD-PARTY.md                  # third-party components and trademark notice
-├── LICENSE                          # Apache-2.0
-***REMOVED***
-├── NOTICE                           # third-party notices (placeholder)
+├── LICENSE                          # full MIT text (the only licence)
+├── THIRD-PARTY.md                   # third-party notices (placeholder)
 ├── .DS_Store                        # macOS metadata (3 files, not gitignored)
 │
 ├── docs/
@@ -737,7 +735,7 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 | `665b382` | docs: add repository structure notes, Serica language spec document, kernel/graphics/tools directory READMEs |
 | `1bc6e0d` | docs: correct Serica status and stage-gate wording |
 | `5e23bca` | add English README and project introduction |
-| `6ea1225` | create the Taycho system repository placeholder: project charter, system boundaries, Apache-2.0 + MIT layered licence |
+| `6ea1225` | create the Taycho system repository placeholder: project charter, system boundaries and open-source licence |
 
 **This round (README normalisation)**
 
@@ -819,22 +817,18 @@ This README describes the **placeholder stage** prior to `0.0.1`. As soon as the
 
 ## 19. Copyright and Licence
 
-Copyright © 2026 星玖工作室 Ntarstudio. Licensed under Apache-2.0 / MIT.
+Copyright © 2026 星玖工作室 Ntarstudio. Licensed under the MIT License.
 
-**Layered licensing by directory**:
-
-| Scope | Licence |
-|---|---|
-| Code (including future `src/`, `kernel/`, `graphics/`, `sync/`, `tools/`) | **Apache-2.0** |
-| Documentation and design content (`README*`, `docs/`, `spec/`, per-directory `README.md`) | **MIT** |
-
-Full texts in [LICENSE](./LICENSE) ; third-party components are in [THIRD-PARTY.md](./THIRD-PARTY.md).
+**A single MIT licence for the whole repository, with no per-directory layering**: future
+kernel, userland, graphics, sync and tool code (`src/`, `kernel/`, `graphics/`, `sync/`,
+`tools/`), together with the existing docs, design notes and spec summaries, all fall under
+it, and there is no second licence. Full text in [LICENSE](./LICENSE).
 
 **Project names, icons and trademarks are not licensed with the code.** 「太初」 and 「Taycho-OS」 are project names.
 
 ---
 
-## 20. NOTICE Compliance
+## 20. Third-Party Components and Trademarks
 
 ### 20.1 Third-party components
 
@@ -845,13 +839,13 @@ Full texts in [LICENSE](./LICENSE) ; third-party components are in [THIRD-PARTY.
 | Third-party graphics libraries | **none** |
 | Prebuilt binaries | **none** |
 
-This is a placeholder repository with no third-party dependencies introduced. Full statement in [NOTICE](./NOTICE).
+This is a placeholder repository with no third-party dependencies introduced. Full statement in [THIRD-PARTY.md](./THIRD-PARTY.md).
 
 ### 20.2 Dependency-record discipline
 
-The current text of `NOTICE`:
+The current text of section 2 of `THIRD-PARTY.md`:
 
-> Placeholder state: no third-party runtime dependency introduced; the dependency list will be recorded here as items are added.
+> Placeholder state: **no third-party dependency** — no runtime dependency, no build tool, no graphics library, no prebuilt binary. Any component introduced later must be recorded item by item here.
 
 **This is not "nothing to write for now", but "every introduction must edit this file".** Introducing any third-party component requires recording: component name, version, licence, purpose, whether it is distributed.
 
@@ -878,18 +872,17 @@ Taycho **does not contain, link against, or derive from** any existing operating
 
 ### 20.5 Redistribution requirements
 
-1. Retain `LICENSE` (MIT) and `THIRD-PARTY.md`
-2. Retain the third-party notice in `THIRD-PARTY.md`
-3. Note modifications where made (Apache-2.0 §4(b))
-4. Do not imply the original author endorses the derivative
-5. Record any third-party dependency individually in `NOTICE`
+1. Retain `LICENSE` (full MIT text) and `THIRD-PARTY.md`
+2. Retain the existing copyright and licence notices in source files
+3. Do not imply the original author endorses the derivative
+4. Record any third-party dependency individually in `THIRD-PARTY.md`
 
 ---
 
 ## Related Files
 
 - Architecture design (kernel layering, module boundaries and boot flow): [`docs/design/ARCHITECTURE.md`](./docs/design/ARCHITECTURE.md)
-- Licence: [`LICENSE`](./LICENSE) · Third-party components: [`THIRD-PARTY.md`](./THIRD-PARTY.md)
-- Third-party components and trademark notice: [`NOTICE`](./NOTICE)
+- Licence full text: [`LICENSE`](./LICENSE)
+- Third-party components and trademark notice: [`THIRD-PARTY.md`](./THIRD-PARTY.md)
 - Chinese version: [`README.md`](./README.md)
 - **Related projects**: Serica (行简) <https://github.com/ntars/Serica> — Taycho's only implementation language; M8 has met the compilation prerequisite; profile <https://github.com/ntars>
